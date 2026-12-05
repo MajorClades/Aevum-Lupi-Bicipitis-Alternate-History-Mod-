@@ -5,19 +5,308 @@ country_event = {
 	title = gao.1.test
 	desc = gao.1.desc
 	picture = CRUSADER_HORDE_eventPicture
-	trigger = {
-		tag = BJ6
-		BJ3 = {
-			ai = yes
-		}
-	}
-	mean_time_to_happen = {
-		months = 12
-	}
+	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
 		name = gao.1a
+		ai_chance = {
+			factor = 1
+		}
+		BJ6 = {
+				country_event = {
+					id = gao.2
+				}
+			}
+	}
+	option = {
+		name = gao.1b
+		ai_chance = {
+			factor = 0
+		}
+		custom_tooltip = perma_claim_neighbor_area
+			hidden_effect = {
+				every_owned_province = {
+					every_neighbor_province = {
+						area = {
+							limit = {
+								NOT = { owned_by = ROOT }
+								NOT = { is_permanent_claim = ROOT    }
+								NOT = { is_core = ROOT    }
+							}
+							add_permanent_claim = ROOT
+						}
+					}
+				}
+			}
+	}
+}
+country_event = {
+	id = gao.2
+	title = gao.2.test
+	desc = gao.2.desc
+	picture = CRUSADER_HORDE_eventPicture
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = gao.2a
+		ai_chance = {
+			factor = 1
+		}
 		inherit = BJ3
-		change_technology_group = african_roman
+		add_army_professionalism = 0.15
+		5079 = {
+			change_culture = songhai
+		}
+		custom_tooltip = UNLOCK_LEGIO_ORGANIZATION
+		set_country_flag = gao_legio_organization
+	}
+	option = {
+		name = gao.2b
+		ai_chance = {
+			factor = 0
+		}
+		inherit = BJ3
+		add_army_professionalism = 0.15
+		change_religion = indictian
+		capital_scope = {
+			change_religion = indictian
+		}
+		5079 = {
+			add_province_modifier = {
+				name = gao_exp_legio_capital
+				duration = 36500
+			}
+		}
+		custom_tooltip = UNLOCK_LEGIO_ORGANIZATION_2
+		set_country_flag = gao_legio_organization
+	}
+}
+
+country_event = {
+	id = gao.3
+	title = gao.3.test
+	desc = gao.3.desc
+	picture = CRUSADER_HORDE_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = gao.3a
+		add_country_modifier = {
+			name = gao_training
+			duration = -1
+		}
+	}
+	option = {
+		name = gao.3b
+		add_country_modifier = {
+			name = legio_upgrade_1
+			duration = -1
+		}
+	}
+}
+
+country_event = {
+	id = gao.4
+	title = gao.4.test
+	desc = gao.4.desc
+	picture = CRUSADER_HORDE_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = gao.4a
+		add_country_modifier = {
+			name = gao_lingua_africana
+			duration = -1
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = tuareg
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = samabaddl
+		}
+	}
+	option = {
+		name = gao.4b
+		add_country_modifier = {
+			name = gao_lingua_gao
+			duration = -1
+		}
+		every_owned_province = {
+			limit = {
+				culture  = mossi
+			}
+			change_culture = songhai
+		}
+	}
+	option = {
+		name = gao.4c
+		add_country_modifier = {
+			name = gao_lingua_merchant
+			duration = -1
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = tuareg
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = hausa
+		}
+	}
+}
+country_event = {
+	id = gao.5
+	title = gao.5.test
+	desc = gao.5.desc
+	picture = CRUSADER_HORDE_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = gao.5a
+		5079 = {
+			add_base_production = 2
+			change_trade_goods = cloth
+		}
+	}
+	option = {
+		name = gao.5b
+		5079 = {
+			add_base_production = 1
+			change_trade_goods = paper
+		}
+	}
+	option = {
+		name = gao.5c
+		5079 = {
+			add_base_production = 2
+			change_trade_goods = glass
+		}
+	}
+	option = {
+		name = gao.5d
+		5079 = {
+			change_trade_goods = dyes
+		}
+	}
+}
+
+country_event = {
+	id = gao.6
+	title = gao.6.test
+	desc = gao.6.desc
+	picture = CRUSADER_HORDE_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = gao.6a
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				BJ6 = {
+					religion = indictian
+				}
+			}
+			modifier = {
+				factor = 2
+				BJ6 = {
+					has_country_modifier = gao_lingua_africana
+				}
+			}
+			modifier = {
+				factor = 0.5
+				BJ6 = {
+					religion = baptistism
+				}
+			}
+		}
+		BJ6 = {
+			create_union = ROOT
+		}
+		add_liberty_desire = -30
+	}
+	option = {
+		name = gao.6b
+		ai_chance = {
+			factor = 2
+		}
+		BJ6 = {
+			country_event = {
+				id = gao.7
+			}
+		}
+	}
+	option = {
+		name = gao.6c
+		ai_chance = {
+			factor = 1
+		}
+		BJ6 = {
+			add_casus_belli = {
+				type = cb_restore_personal_union
+				target = ROOT
+				months = 300
+			}
+		}
+	}
+
+}
+
+country_event = {
+	id = gao.7
+	title = gao.7.test
+	desc = gao.7.desc
+	picture = CRUSADER_HORDE_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = gao.7a
+		if = {
+			limit = {
+				religion = indictian
+			}
+			add_years_of_income = -2
+		}else = {
+			change_religion = indictian
+		}
+		create_union = AF0
+		AF0 = {
+			add_liberty_desire = -40
+		}
+	}
+	option = {
+		name = gao.7b
+		add_casus_belli = {
+				type = cb_restore_personal_union
+				target = AF0
+				months = 300
+			}
+	}
+}
+
+country_event = {
+	id = gao.8
+	title = gao.8.test
+	desc = gao.8.desc
+	picture = CRUSADER_HORDE_eventPicture
+	trigger = {
+		has_country_flag = gao_legio_organization
+		NOT = {
+			has_country_flag = gao_legio_castrum_better
+		}
+		num_of_owned_provinces_with = {
+        	value = 15
+            holy_order = gao_legio_castrum
+        }
+	}
+	fire_only_once = yes
+	option = {
+		name = gao.8a
+		add_country_modifier = {
+				name = gao_legionnary_buff_1
+				duration = -1
+			}
+		set_country_flag = gao_legio_castrum_better
+	}
+	option = {
+		name = gao.8b
+		add_country_modifier = {
+				name = gao_legionnary_buff_2
+				duration = -1
+			}
+		set_country_flag = gao_legio_castrum_better
 	}
 }
