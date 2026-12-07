@@ -71,7 +71,25 @@ IRO_4_slot = {
 	has_country_shield = yes
 	potential = { tag = IRO } 
 
+	iroq_expand_longhouse = {
+		icon = mission_pol_raise_noble_host
+		position = 1
+		provinces_to_highlight = {
+			province_id = 960
+		}
+		trigger = {
+			960 = {
+				owned_by = ROOT
+				grown_by_development = 5
+			}
+		}
 
+		effect = {
+			960 = {
+				add_or_upgrade_tax_building = yes
+			}
+		}
+	}
 } 
 
 IRO_5_slot = {
@@ -81,5 +99,36 @@ IRO_5_slot = {
 	has_country_shield = yes
 	potential = { tag = IRO } 
 
+	iroq_iron_in_bogs = {
+		icon = mission_pol_raise_noble_host
+		position = 1
+		provinces_to_highlight = {
+			province_id = 2559
+		}
+		trigger = {
+			2559 = {
+				owned_by = ROOT
+				base_production = 3
+				base_manpower = 3
+			}
+			OR = {
+				natural_scientist = 1
+				master_of_mint = 1
+				trader = 1
+				fortification_expert = 1
+			}
+			
+		}
 
+		effect = {
+			add_army_tradition = 5
+			2559 = {
+				change_trade_goods = iron
+				add_province_modifier = {
+					name = native_rausulian_bog_iron
+					duration = -1
+				}
+			}
+		}
+	}
 } 
