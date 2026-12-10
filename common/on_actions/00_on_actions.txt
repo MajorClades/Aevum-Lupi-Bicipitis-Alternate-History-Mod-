@@ -23,11 +23,8 @@ on_startup = {
 	events = {
 		muslim_school_events.20 #Pick School
 		
-		flavor_mng.42 #Event for the starting situation of the Ming 
 		#flavor_fra.15000 #Make the French Revolution happen if starting in 1789
 		
-		flavor_fra.206 # Setup the general for missions
-		flavor_geo.1 # Disaster info
 		
 	}
 	on_startup_effect = yes
@@ -190,7 +187,6 @@ on_peace_recipient = {
 # country
 # root = winning country, from = loser country
 on_war_won = {
-	FROM = { country_event = { id = flavor_cri.6 } }
 	ROOT = { country_event = { id = tributary_events.32 } }
 	if = {
 		limit = {
@@ -286,7 +282,6 @@ on_main_war_won = {
 	on_main_war_won_effect = yes
 	events = {
 		native_americans.7
-		flavor_kor.15
 	}
 }
 
@@ -298,7 +293,6 @@ on_separate_war_won = {
 # country
 # root = loser country, from = winner country
 on_war_lost = {
-	ROOT = { country_event = { id = flavor_cri.6 } }
 	ROOT = { country_event = { id = tributary_events.32 } }
 	if = {
         limit = {
@@ -334,7 +328,6 @@ on_war_lost = {
 }
 on_main_war_lost = {
 	events = {
-		flavor_kor.15
 	}
 }
 on_separate_war_lost = {
@@ -357,15 +350,6 @@ on_battle_won_country = {
 			}
 		}
 		ROOT = { set_country_flag = albanian_victory }
-	}
-	count_won_battles_and_reward_at_end = {
-		counting_flag = teu_crusader_battle_counter
-		max_value = 20
-		effect = "
-			country_event = {
-				id = flavor_teu.12
-			}
-		"
 	}
 	count_won_battles_and_reward_at_end = {
 		counting_flag = has_rus_kill_counter
@@ -694,7 +678,6 @@ on_battle_lost_unit = {
 			}
         }
         OIR = {
-            country_event = { id = flavor_oir.2 }
         }
     }
 }
@@ -795,7 +778,6 @@ on_siege_won_country = {
 				}
 			}
 		}
-		THU = { country_event = { id = flavor_sax.10 } } # Ask Emperor for Saxon Electorate
 	}
 	if = {
 		limit = {
@@ -817,10 +799,6 @@ on_siege_won_country = {
 	grant_manpower_from_besieging_fort = yes
 	events = {
 		tyw_events.14 # Fall of Prague in Religious War
-		flavor_oir.5 # Oirats capture Beijing
-		flavor_lna.1 # Emerald Buddha
-		flavor_son.14 # Djenne surrenders to Songhai Trigger
-		flavor_kor.16 # Tripitaka Koreana
 	}
 	random_events = {
 		10 = army_professionalism_events.1 #City Sacked
@@ -944,17 +922,11 @@ on_new_monarch = {
 	events = {
 		tribal_succession.1		# Harsh anti-tribals.
 		9492 					# Remove some event modifiers
-		flavor_ori.7			# Hamvira Victorious
-		flavor_kbo.1			# The two branches of the Sayfawa dynasty
-		flavor_kbo.8			# Sayfawa pretenders
-		flavor_zan.5			# Coup of Coup of Suleiman and Muhammad al-Mazlum.
 		protestantism_events.15	# Catholic Leaning Monarch
 		tengri_events.17		# Keep the Khojas in Power?
 		china_events.43			# Picking new Capital for China
 		celestial_empire_events.3 #Resistance to Sinicization
 		muslim_school_events.20 #No Religious School
-		flavor_daimyo.4			#Shiba Yoshikado
-		flavor_gbr.102			# Religious Stance of the King
 	}
 	random_events = {
 		1000 = 0
@@ -996,11 +968,6 @@ on_monarch_death = {
 	ladislaus_postumus_king_died_effect = yes
 	joan_de_trastamara_king_died_effect = yes
 	events = {
-		flavor_sax.8 # Treaty of Leipzig
-		flavor_pap.16 # Borgia Pope
-		flavor_pap.19 # death of borgia pope
-		flavor_mal.11 # Mali pretenders
-		flavor_mal.47 # Pilgrimage ends prematurely
 		government_events.3	# Election of a new Ruler
 	}
 }
@@ -1019,7 +986,6 @@ on_regent = {
 				num_of_ports = 1
 			}
 		}
-		country_event = { id = flavor_cri.1 } #Death of Haji Giray
 	}
 	if = {
 		limit = {
@@ -1037,8 +1003,6 @@ on_regent = {
 	}
 	events = {
 		tribal_succession.1	# harsh anti-tribals.
-		flavor_tim.1			#Death of Shah Rukh
-		flavor_daimyo.4			#Shiba Yoshikado
 	}
 }
 
@@ -1237,7 +1201,6 @@ on_weak_heir_claim = {
 # country : no heir in theocracy
 on_heir_needed_theocracy = {
 	events = {
-		flavor_sca.2
 		theocracy.1
 	}
 }
@@ -2245,18 +2208,6 @@ on_bi_yearly_pulse_5 = {
 		100 = catholic_flavor.10
 
 		# Japanese Daimyos
-		15 = flavor_jap.10
-		50 = flavor_jap.28
-		100 = flavor_jap.40
-		100 = flavor_jap.42
-		100 = flavor_jap.43
-		100 = flavor_jap.45
-		100 = flavor_jap.49
-		100 = flavor_jap.51
-		100 = flavor_jap.52
-		100 = flavor_jap.53
-		100 = flavor_jap.54
-		100 = flavor_jap.55
 
 
 
@@ -2728,7 +2679,6 @@ on_four_year_pulse = {
 
 		10 = tortoise.1 # Galapagos Island Tortoises
 		
-		100 = flavor_pue.5
 		
 		#Totemism Events
 		100 = totemism_flavor.1
@@ -2753,15 +2703,6 @@ on_four_year_pulse = {
 on_four_year_pulse_2 = {
 	random_events = {
 		# English Reformation events
-		200 = flavor_gbr.103
-		200 = flavor_gbr.104
-		200 = flavor_gbr.105
-		200 = flavor_gbr.106
-		200 = flavor_gbr.107
-		200 = flavor_gbr.108
-		200 = flavor_gbr.109
-		200 = flavor_gbr.110
-		200 = flavor_gbr.111
 		200 = 0
 	}
 }
@@ -3397,7 +3338,6 @@ on_five_year_pulse_2 = {
 		100 = janissaries_estate_events.12
 		100 = janissaries_estate_events.13
 		# Random
-		5 = flavor_fra.9500
 		1000 = 0
 	}
 }
@@ -5357,7 +5297,6 @@ on_hre_dismantled = {
 }
 on_new_age = {
 	events = {
-		flavor_gbr.122 #Assign Religious Chaos to England
 	}
 	set_age_passed_global_flag = yes
 	remove_all_age_timed_modifiers = yes
