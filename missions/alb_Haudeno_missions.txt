@@ -5,6 +5,32 @@ IRO_1_slot = {
 	has_country_shield = yes
 	potential = { tag = IRO } 
 
+	iroq_leash_the_tribes = {
+		icon = mission_pol_raise_noble_host
+		position = 1
+		trigger = {
+			OR = {
+				alliance_with = WEN
+				alliance_with = ERI
+			}
+		}
+
+		effect = {
+			country_event = {
+				id = iroq.2
+			}
+		}
+	}
+
+} 
+
+IRO_2_slot = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = IRO } 
+
 	iroq_unite_the_meek = {
 		icon = mission_pol_raise_noble_host
 		position = 1
@@ -29,31 +55,6 @@ IRO_1_slot = {
 	}
 } 
 
-IRO_2_slot = {
-	slot = 2
-	generic = no
-	ai = yes
-	has_country_shield = yes
-	potential = { tag = IRO } 
-
-	iroq_leash_the_tribes = {
-		icon = mission_pol_raise_noble_host
-		position = 1
-		trigger = {
-			OR = {
-				alliance_with = WEN
-				alliance_with = ERI
-			}
-		}
-
-		effect = {
-			country_event = {
-				id = iroq.2
-			}
-		}
-	}
-} 
-
 IRO_3_slot = {
 	slot = 3
 	generic = no
@@ -61,7 +62,33 @@ IRO_3_slot = {
 	has_country_shield = yes
 	potential = { tag = IRO } 
 
+	iroq_expand_federation = {
+		icon = mission_pol_raise_noble_host
+		position = 2
+		required_missions = {
+			iroq_unite_the_meek
+		}
+		provinces_to_highlight = {
+			OR = {
+				culture = susquehannock
+				culture = tionontate
+			}
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 2
+				OR = {
+					culture = susquehannock
+					culture = tionontate
+				}
+				has_seat_in_parliament = yes
+			}
+		}
 
+		effect = {
+			
+		}
+	}
 } 
 
 IRO_4_slot = {
@@ -71,7 +98,7 @@ IRO_4_slot = {
 	has_country_shield = yes
 	potential = { tag = IRO } 
 
-	iroq_expand_longhouse = {
+	iroq_expand_temple_house = {
 		icon = mission_pol_raise_noble_host
 		position = 1
 		provinces_to_highlight = {
@@ -86,8 +113,69 @@ IRO_4_slot = {
 
 		effect = {
 			960 = {
+				add_institution_embracement = {
+					which = feudalism
+					value = 100
+				}
 				add_or_upgrade_tax_building = yes
 			}
+		}
+	}
+	iroq_expand_longhouse = {
+		icon = mission_pol_raise_noble_host
+		position = 2
+		required_missions = {
+			iroq_expand_temple_house
+		}
+		provinces_to_highlight = {
+			province_id = 960
+		}
+		trigger = {
+			has_institution = feudalism
+			960 = {
+				has_great_project = {
+					type = great_debate_house
+					tier = 2
+				}
+			}
+		}
+
+		effect = {
+			960 = {
+				change_trade_goods = grain
+				add_permanent_province_modifier = {
+					name = iroq_three_sisters
+					duration = -1
+				}
+			}
+		}
+	}
+	iroq_big_farm_a = {
+		icon = mission_pol_raise_noble_host
+		position = 3
+		required_missions = {
+			iroq_expand_longhouse
+		}
+		provinces_to_highlight = {
+			culture = iroquois
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 7
+				culture = iroquois
+				grown_by_development = 2
+			}
+		}
+
+		effect = {
+			add_yearly_manpower = 1.5
+			every_owned_province = {
+				limit = {
+					trade_goods = fur
+					culture = iroquois
+				}
+					change_trade_goods = grain
+				}
 		}
 	}
 } 
@@ -121,13 +209,56 @@ IRO_5_slot = {
 		}
 
 		effect = {
-			add_army_tradition = 5
+			add_country_modifier = {
+				name = iroq_our_iron
+				duration = 10950
+			}
 			2559 = {
 				change_trade_goods = iron
 				add_province_modifier = {
 					name = native_rausulian_bog_iron
 					duration = -1
 				}
+			}
+		}
+	}
+
+	iroq_expand_the_mines = {
+		icon = mission_pol_raise_noble_host
+		position = 2
+		required_missions = {
+			iroq_iron_in_bogs
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2559
+				province_id = 964
+			}
+		}
+		trigger = {
+			years_of_income = 1
+			OR = {
+				natural_scientist = 3
+				dip_tech = 5
+			}
+			2559 = {
+				owned_by = ROOT
+				has_tax_building_trigger = yes
+			}
+			964 = {
+				owned_by = ROOT
+				has_tax_building_trigger = yes
+			}
+		}
+
+		effect = {
+			add_years_of_income = -1
+			964 = {
+				change_trade_goods = gems
+				remove_province_modifier = native_rausulian_bog_iron
+			}
+			964 = {
+				change_trade_goods = iron
 			}
 		}
 	}
