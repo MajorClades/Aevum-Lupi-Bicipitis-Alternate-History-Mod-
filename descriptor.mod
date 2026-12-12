@@ -13,6 +13,9 @@ tags={
 }
 replace_path="common/bookmarks"
 replace_path="gfx/loadingscreens"
+replace_path="common/tradenodes"
+replace_path="common/great_projects"
+replace_path="common/cultures"
 name="Aevum Lupi Bicipitis"
 supported_version="v1.37.5.0"
 remote_file_id="3288644137"
