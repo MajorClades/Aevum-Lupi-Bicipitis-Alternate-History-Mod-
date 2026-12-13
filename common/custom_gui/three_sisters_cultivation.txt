@@ -1,0 +1,171 @@
+custom_button = {
+	name = three_sisters_button_1
+	potential = {
+		FROM = {
+			has_country_flag = allow_planting_sisters
+		}
+		continent = north_america
+		owned_by = FROM
+		NOT = {
+			has_province_modifier = three_sisters_united_modifier
+		}
+	}
+	trigger = {
+		owner = {
+			adm_power = 50
+		}
+		NOT = {
+			has_province_modifier = sister_maize_modifier
+		}
+	}
+	effect = {
+		owner = {
+			add_adm_power = -50
+		}
+		if = {
+			limit = {
+				has_province_modifier = sister_beans_modifier
+				has_province_modifier = sister_squash_modifier
+			}
+			remove_province_modifier = sister_maize_modifier
+			remove_province_modifier = sister_beans_modifier
+			remove_province_modifier = sister_squash_modifier
+			add_province_modifier = {
+				name = three_sisters_united_modifier
+				duration = -1
+			}
+		}else = {
+			add_province_modifier = {
+				name = sister_maize_modifier
+				duration = -1
+			}
+		}
+	}
+	tooltip = three_sisters_button_1_tt
+}
+custom_button = {
+	name = three_sisters_button_2
+	potential = {
+		FROM = {
+			has_country_flag = allow_planting_sisters
+		}
+		continent = north_america
+		owned_by = FROM
+		NOT = {
+			has_province_modifier = three_sisters_united_modifier
+		}
+	}
+	trigger = {
+		owner = {
+			dip_power = 50
+		}
+		NOT = {
+			has_province_modifier = sister_beans_modifier
+		}
+	}
+	effect = {
+		owner = {
+			add_dip_power = -50
+		}
+		if = {
+			limit = {
+				has_province_modifier = sister_maize_modifier
+				has_province_modifier = sister_squash_modifier
+			}
+			remove_province_modifier = sister_maize_modifier
+			remove_province_modifier = sister_beans_modifier
+			remove_province_modifier = sister_squash_modifier
+			add_province_modifier = {
+				name = three_sisters_united_modifier
+				duration = -1
+			}
+		}else = {
+			add_province_modifier = {
+				name = sister_beans_modifier
+				duration = -1
+			}
+		}
+	}
+	tooltip = three_sisters_button_2_tt
+}
+custom_button = {
+	name = three_sisters_button_3
+	potential = {
+		FROM = {
+			has_country_flag = allow_planting_sisters
+		}
+		continent = north_america
+		owned_by = FROM
+		NOT = {
+			has_province_modifier = three_sisters_united_modifier
+		}
+	}
+	trigger = {
+		owner = {
+			mil_power = 50
+		}
+		NOT = {
+			has_province_modifier = sister_squash_modifier
+		}
+	}
+	effect = {
+		owner = {
+			add_mil_power = -50
+		}
+		if = {
+			limit = {
+				has_province_modifier = sister_maize_modifier
+				has_province_modifier = sister_beans_modifier
+			}
+			remove_province_modifier = sister_maize_modifier
+			remove_province_modifier = sister_beans_modifier
+			remove_province_modifier = sister_squash_modifier
+			add_province_modifier = {
+				name = three_sisters_united_modifier
+				duration = -1
+			}
+		}else = {
+			add_province_modifier = {
+				name = sister_squash_modifier
+				duration = -1
+			}
+		}
+		
+	}
+	tooltip = three_sisters_button_3_tt
+}
+custom_button = {
+	name = slash_and_burn_button
+	potential = {
+		FROM = {
+			has_country_flag = slash_and_burn_flag
+		}
+		continent = north_america
+		owned_by = FROM
+	}
+	trigger = {
+		legitimacy_equivalent = 10
+		NOT = {
+			has_province_modifier = slash_and_burn_modifier
+		}
+	}
+	effect = {
+		add_legitimacy_equivalent = {
+				amount = -10
+				republican_tradition = -5
+			}
+		remove_province_modifier = sister_maize_modifier
+		remove_province_modifier = sister_beans_modifier
+		remove_province_modifier = sister_squash_modifier
+		remove_province_modifier = three_sisters_united_modifier
+		add_province_modifier = {
+			name = slash_and_burn_modifier
+			duration = 10950
+		}
+		add_province_modifier = {
+			name = slash_and_burn_debuff_modifier
+			duration = 1825
+		}
+	}
+	tooltip = slash_and_burn_button_tt
+}

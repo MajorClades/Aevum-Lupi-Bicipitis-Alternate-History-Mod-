@@ -21,7 +21,67 @@ IRO_1_slot = {
 			}
 		}
 	}
+	iroq_land_grabs = {
+		icon = mission_pol_raise_noble_host
+		position = 2
+		required_missions = {
+			iroq_unite_the_meek
+		}
+		provinces_to_highlight = {
+			culture = tionontate
+		}
+		trigger = {
+			owns_all_provinces = {
+				culture = tionontate
+			}
+		}
 
+		effect = {
+			custom_tooltip = IROQ_TT_3
+			hidden_effect = {
+				1659 = {
+					every_neighbor_province = {
+						add_permanent_claim = ROOT
+					}
+					every_empty_neighbor_province = {
+						add_permanent_claim = ROOT
+					}
+				}
+				1660 = {
+					every_neighbor_province = {
+						add_permanent_claim = ROOT
+					}
+					every_empty_neighbor_province = {
+						add_permanent_claim = ROOT
+					}
+				}
+				1661 = {
+					every_neighbor_province = {
+						add_permanent_claim = ROOT
+					}
+					every_empty_neighbor_province = {
+						add_permanent_claim = ROOT
+					}
+				}
+				1662 = {
+					every_neighbor_province = {
+						add_permanent_claim = ROOT
+					}
+					every_empty_neighbor_province = {
+						add_permanent_claim = ROOT
+					}
+				}
+				1663 = {
+					every_neighbor_province = {
+						add_permanent_claim = ROOT
+					}
+					every_empty_neighbor_province = {
+						add_permanent_claim = ROOT
+					}
+				}
+			}
+		}
+	}
 } 
 
 IRO_2_slot = {
@@ -53,6 +113,7 @@ IRO_2_slot = {
 			}
 		}
 	}
+	
 } 
 
 IRO_3_slot = {
@@ -86,7 +147,31 @@ IRO_3_slot = {
 		}
 
 		effect = {
-			
+			add_accepted_culture = susquehannock
+			add_accepted_culture = tionontate		
+		}
+	}
+	iroq_empire_making = {
+		icon = mission_pol_raise_noble_host
+		position = 3
+		required_missions = {
+			iroq_expand_federation
+			iroq_expand_longhouse
+		}
+		provinces_to_highlight = {
+			province_id = 960
+		}
+		trigger = {
+			has_institution = renaissance
+			960 = {
+				development = 20
+				has_production_building_trigger = yes
+				fort_level = 2
+			}
+		}
+
+		effect = {
+			set_government_rank = 3	
 		}
 	}
 } 
@@ -169,13 +254,33 @@ IRO_4_slot = {
 
 		effect = {
 			add_yearly_manpower = 1.5
-			every_owned_province = {
-				limit = {
-					trade_goods = fur
-					culture = iroquois
-				}
-					change_trade_goods = grain
-				}
+			custom_tooltip = IROQ_TT_1
+			set_country_flag = allow_planting_sisters
+		}
+	}
+	iroq_sorority = {
+		icon = mission_pol_raise_noble_host
+		position = 4
+		required_missions = {
+			iroq_big_farm_a
+		}
+		provinces_to_highlight = {
+			OR = {
+				has_province_modifier = sister_maize_modifier
+				has_province_modifier = sister_beans_modifier
+				has_province_modifier = sister_squash_modifier
+			}
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 5
+				has_province_modifier = three_sisters_united_modifier
+			}
+		}
+
+		effect = {
+			custom_tooltip = IROQ_TT_2
+			set_country_flag = slash_and_burn_flag
 		}
 	}
 } 
