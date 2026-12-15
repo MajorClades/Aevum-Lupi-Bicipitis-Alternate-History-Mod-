@@ -1,6 +1,6 @@
 namespace = iroq
 
-country_event = {
+country_event = { #get clan modifier
 	id = iroq.1
 	title = iroq.1.test
 	desc = iroq.1.desc
@@ -102,7 +102,7 @@ country_event = {
 
 }
 
-country_event = {
+country_event = { #deal with the Dawnmen
 	id = iroq.2
 	title = iroq.2.test
 	desc = iroq.2.desc
@@ -136,13 +136,21 @@ country_event = {
 		if = {
 			limit = {
 				FJ0 = {
-					war_with = OSH
+					ai = yes
 				}
 			}
-			join_all_offensive_wars_of = FJ0
-		}else = {
-			add_truce_with = FJ0
+			if = {
+				limit = {
+					FJ0 = {
+						war_with = OSH
+					}
+				}
+				join_all_offensive_wars_of = FJ0
+			}else = {
+				add_truce_with = FJ0
+			}
 		}
+		
 	}
 }
 

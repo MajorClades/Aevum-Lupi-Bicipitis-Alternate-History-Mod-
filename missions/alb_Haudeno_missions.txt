@@ -121,6 +121,54 @@ IRO_2_slot = {
 			}
 		}
 	}
+
+	iroq_atlantic_coast = {
+		icon = mission_pol_raise_noble_host
+		position = 4
+		required_missions = {
+			iroq_lake_empire
+		}
+		provinces_to_highlight = {
+			region = northeast_america_region
+			has_port = yes
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 6
+				region = northeast_america_region
+				has_port = yes
+			}
+			965 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			OR = {
+				accepted_culture = powhatan
+				accepted_culture = delaware
+				accepted_culture = pequot
+				accepted_culture = massachusset
+				965 = {
+					development = 15
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = iroq_shipbuilding
+				duration = 10950
+			}
+			965 = {
+				add_province_modifier = {
+					name = iroq_port_of_rausulia
+					duration = -1
+				}
+				add_center_of_trade_level = 1
+			}
+		}
+	}
 } 
 
 IRO_3_slot = {
