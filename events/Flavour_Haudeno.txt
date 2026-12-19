@@ -183,3 +183,90 @@ country_event = { #naming scheme
 	}
 }
 
+country_event = { #deal with the Dawnmen
+	id = iroq.4
+	title = iroq.4.test
+	desc = iroq.4.desc
+	picture = NATIVE_AMERICANS_eventPicture
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = iroq.4a
+		add_accepted_culture = verslunling
+		every_owned_province = {
+			limit = {
+				OR = {
+					culture = vinlandic
+					culture = rausundian
+					culture = skraeling
+				}
+			}
+			change_culture = verslunling
+		}
+		set_country_flag = allow_haudeno_vinlandic_clan_issue
+	}
+	option = {
+		name = iroq.4b
+		remove_accepted_culture = verslunling
+		remove_accepted_culture = vinlandic
+		set_country_flag = allow_haudeno_kick_vinland_issue
+	}
+}
+
+country_event = { #breakdown of unity
+	id = iroq.5
+	title = iroq.5.test
+	desc = iroq.5.desc
+	picture = NATIVE_AMERICANS_eventPicture
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = iroq.5a
+		set_country_flag = no_more_dawnmen_flag
+		add_republican_tradition = -60
+		kill_ruler = yes
+		define_ruler = {
+			adm = 4
+			dip = 3
+			mil = 6
+			name = "Okwaho" #Loyalty/Wolf
+			age = 37
+		}
+		country_event = {
+			id = iroq.6
+		}
+	}
+	option = {
+		name = iroq.5b
+		add_republican_tradition = -10
+		add_truce_with = FJ0
+	}
+}
+
+country_event = { #breakdown of unity
+	id = iroq.6
+	title = iroq.6.test
+	desc = iroq.6.desc
+	picture = NATIVE_AMERICANS_eventPicture
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = iroq.6a
+		change_government = monarchy
+		add_government_reform = iroquoi_kingdom_reform
+		add_legitimacy = 50
+		define_heir = {
+			female = yes
+			adm = 3
+			mil = 1
+			dip = 6
+			age = 19
+			dynasty = "Kariwase" #Means "a new way of doing things" in Mohawk.
+		}
+	}
+	option = {
+		name = iroq.6b
+		add_republican_tradition = 40
+	}
+}
+

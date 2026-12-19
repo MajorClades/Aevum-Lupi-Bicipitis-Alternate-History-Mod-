@@ -127,3 +127,110 @@ allthing_citizens_native_3 = {
 		}
 	}
 }
+
+haudeno_vinlandic_clan_issue = {
+
+	category = 5
+
+	allow = {
+		has_country_flag = allow_haudeno_vinlandic_clan_issue
+		num_of_owned_provinces_with = {
+			value = 1
+			OR = {
+					culture = vinlandic
+					culture = rausundian
+					culture = skraeling
+				}
+		}
+	}
+	
+	effect = {
+		every_owned_province = {
+			limit = {
+				OR = {
+					culture = vinlandic
+					culture = rausundian
+					culture = skraeling
+				}
+			}
+			change_culture = verslunling
+		}
+	}
+	
+	modifier = {
+		legitimacy = 1
+		republican_tradition = 0.5
+	}
+
+	chance = {
+		factor = 1000 #Always available if needed.
+	}
+	
+	ai_will_do = {
+		factor = 1
+		modifier = {
+			factor = 2
+			any_owned_province = {
+				OR = {
+					culture = vinlandic
+					culture = rausundian
+					culture = skraeling
+				}
+			}
+		}
+	}
+}
+
+
+haudeno_kick_vinland_issue = {
+
+	category = 5
+
+	allow = {
+		has_country_flag = allow_haudeno_kick_vinland_issue
+		num_of_owned_provinces_with = {
+			value = 1
+			OR = {
+					culture = vinlandic
+					culture = rausundian
+					culture = skraeling
+				}
+		}
+	}
+	
+	effect = {
+		every_owned_province = {
+			limit = {
+				OR = {
+					culture = vinlandic
+					culture = rausundian
+					culture = skraeling
+				}
+			}
+			change_culture = ROOT
+		}
+	}
+	
+	modifier = {
+		same_culture_advisor_cost = -0.2
+		stability_cost_modifier = 0.33
+	}
+
+	chance = {
+		factor = 1000 #Always available if needed.
+	}
+	
+	ai_will_do = {
+		factor = 1
+		modifier = {
+			factor = 2
+			any_owned_province = {
+				OR = {
+					culture = vinlandic
+					culture = rausundian
+					culture = skraeling
+				}
+			}
+		}
+	}
+}
