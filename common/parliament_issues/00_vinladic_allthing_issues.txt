@@ -194,6 +194,7 @@ haudeno_kick_vinland_issue = {
 					culture = vinlandic
 					culture = rausundian
 					culture = skraeling
+					culture = verslunling
 				}
 		}
 	}
@@ -205,6 +206,7 @@ haudeno_kick_vinland_issue = {
 					culture = vinlandic
 					culture = rausundian
 					culture = skraeling
+					culture = verslunling
 				}
 			}
 			change_culture = ROOT
@@ -229,6 +231,60 @@ haudeno_kick_vinland_issue = {
 					culture = vinlandic
 					culture = rausundian
 					culture = skraeling
+				}
+			}
+		}
+	}
+}
+
+haudeno_kill_europeans_issue = {
+
+	category = 5
+
+	allow = {
+		has_country_flag = allow_haudeno_kill_europeans_issue
+		num_of_owned_provinces_with = {
+			value = 1
+			superregion = europe_superregion
+			NOT = {
+				culture_group = iroquoian
+			}
+		}
+	}
+	
+	effect = {
+		every_owned_province = {
+			limit = {
+				superregion = europe_superregion
+				NOT = {
+					culture_group = iroquoian
+				}
+			}
+			add_province_modifier = {
+				name = iroq_gotta_do_it_to_them
+				duration = 7300
+			}
+		}
+	}
+	
+	modifier = {
+		ae_impact = 0.15
+		warscore_cost_vs_other_religion = -0.33
+	}
+
+	chance = {
+		factor = 1000 #Always available if needed.
+	}
+	
+	ai_will_do = {
+		factor = 1
+		modifier = {
+			factor = 2
+			num_of_owned_provinces_with = {
+				value = 6
+				superregion = europe_superregion
+				NOT = {
+					culture_group = iroquoian
 				}
 			}
 		}

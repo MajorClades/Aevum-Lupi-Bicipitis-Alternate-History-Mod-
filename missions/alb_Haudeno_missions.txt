@@ -78,6 +78,42 @@ IRO_1_slot = {
 			}
 		}
 	}
+
+	iroq_into_the_woods = {
+		icon = mission_pol_raise_noble_host
+		position = 4
+		required_missions = {
+			iroq_our_lake_coast
+			iroq_atlantic_coast
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			OR = {
+				has_terrain = forest
+				has_terrain = woods
+			}
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 15
+				OR = {
+					has_terrain = forest
+					has_terrain = woods
+				}
+				OR = {
+					grown_by_development = 5
+					num_of_buildings_in_province = 4
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = iroq_woods_cost
+				duration = -1
+			}
+		}
+	}
 } 
 
 IRO_2_slot = {
@@ -217,6 +253,30 @@ IRO_2_slot = {
 			}
 		}
 	}
+
+	iroq_the_land_inside = {
+		icon = mission_pol_raise_noble_host
+		position = 6
+		trigger = {
+			is_great_power = yes
+			960 = {
+				has_great_project = {
+					type = great_debate_house
+					tier = 3
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = iroq_more_colonists
+				duration = 10950
+			}
+			north_america_superregion = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
 } 
 
 IRO_3_slot = {
@@ -280,9 +340,6 @@ IRO_3_slot = {
 	iroq_vinland_coast = {
 		icon = mission_pol_raise_noble_host
 		position = 4
-		required_missions = {
-			iroq_lake_empire
-		}
 		provinces_to_highlight = {
 			culture = vinlandic
 			NOT = {
@@ -298,6 +355,31 @@ IRO_3_slot = {
 		effect = {
 			country_event = {
 				id = iroq.4
+			}
+		}
+	}
+	iroq_old_world_blues = {
+		icon = mission_pol_raise_noble_host
+		position = 4
+		required_missions = {
+			iroq_atlantic_coast
+			iroq_vinland_coast
+		}
+		trigger = {
+			navy_size = 1
+			has_flagship = yes
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = iroq_marine_stuff
+				duration = -1
+			}
+			greenland_area = {
+				add_permanent_claim = ROOT
+			}
+			country_event = {
+				id = iroq.7
 			}
 		}
 	}
@@ -511,6 +593,23 @@ IRO_5_slot = {
 					has_province_modifier = three_sisters_united_modifier
 				}
 				custom_tooltip = MONOPOLY_THREE_SISTERS
+			}
+		}
+	}
+
+	iroq_manpower_and_war = {
+		icon = mission_pol_raise_noble_host
+		position = 5
+		trigger = {
+			num_of_cavalry = 2
+		}
+
+		effect = {
+			define_general = {
+				shock = 4
+				fire = 0
+				manuever = 6
+				siege = 1
 			}
 		}
 	}

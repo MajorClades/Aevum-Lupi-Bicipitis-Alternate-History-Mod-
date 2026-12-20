@@ -13,6 +13,7 @@ country_event = { #get clan modifier
 		NOT = {
 			has_ruler_flag = haudeno_clan_modifier
 		}
+		has_reform = iroquoi_federation_reform
 	}
 	immediate = {
 		hidden_effect = {
@@ -208,12 +209,14 @@ country_event = { #deal with the Dawnmen
 			}
 			change_culture = verslunling
 		}
+		custom_tooltip = IROQ_ISSUE_1
 		set_country_flag = allow_haudeno_vinlandic_clan_issue
 	}
 	option = {
 		name = iroq.4b
 		remove_accepted_culture = verslunling
 		remove_accepted_culture = vinlandic
+		custom_tooltip = IROQ_ISSUE_2
 		set_country_flag = allow_haudeno_kick_vinland_issue
 	}
 }
@@ -236,6 +239,10 @@ country_event = { #breakdown of unity
 			mil = 6
 			name = "Okwaho 'Kariwase'" #Loyalty/Wolf
 			age = 37
+		}
+		hidden_effect = {
+			set_ruler_flag = haudeno_clan_modifier
+			add_ruler_modifier = { name = haudeno_wolf_clan_modifier duration = -1 }
 		}
 		country_event = {
 			id = iroq.6
@@ -273,6 +280,42 @@ country_event = { #breakdown of unity
 	option = {
 		name = iroq.6b
 		add_republican_tradition = 40
+	}
+}
+
+
+country_event = { #good ol sunset invasion
+	id = iroq.7
+	title = iroq.7.test
+	desc = iroq.7.desc
+	picture = AZTEC_PYRAMID_eventPicture
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = iroq.7a
+		trigger = {
+			NOT = {
+				has_country_flag = no_more_dawnmen_flag
+			}
+		}
+		add_country_modifier = {
+			name = iroq_marine_buff
+			duration = -1
+		}
+		british_isles_region = {
+			add_permanent_claim = ROOT
+		}
+	}
+	option = {
+		name = iroq.7b
+		set_country_flag = allow_haudeno_kill_europeans_issue
+		custom_tooltip = IROQ_ISSUE_3
+		europe_superregion = {
+			limit = {
+				has_port = yes
+			}
+			add_permanent_claim = ROOT
+		}
 	}
 }
 
