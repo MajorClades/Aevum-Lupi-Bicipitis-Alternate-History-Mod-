@@ -6,15 +6,14 @@ IRO_1_slot = {
 	potential = { tag = IRO } 
 
 	iroq_land_grabs = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_ne_great_lakes_conquest
 		position = 2
-		required_missions = {
-			iroq_unite_the_meek
-		}
+		required_missions = { iroq_unite_the_meek } 
 		provinces_to_highlight = {
 			is_city = yes
 			culture = tionontate
 		}
+
 		trigger = {
 			owns_all_provinces = {
 				is_city = yes
@@ -22,19 +21,15 @@ IRO_1_slot = {
 			}
 		}
 
-		effect = {
-			great_lakes_coastline_group = {
-				add_permanent_claim = ROOT
-			}
-		}
+		effect = { great_lakes_coastline_group = { add_permanent_claim = ROOT }  } 
 	}
 
 	iroq_settling_down = {
-		icon = mission_pol_raise_noble_host
+		icon = native_royal_marriage
 		position = 3
-		required_missions = {
-			iroq_land_grabs
-		}
+		required_missions = { iroq_land_grabs } 
+		provinces_to_highlight = {  } 
+
 		trigger = {
 			has_adm_advisor = yes
 			has_dip_advisor = yes
@@ -45,21 +40,18 @@ IRO_1_slot = {
 			custom_tooltip = IROQ_TT_4
 			set_country_flag = advisors_give_colonization_bonuses
 			add_country_modifier = {
-				name = iroq_one_colonist
+				name = "iroq_one_colonist"
 				duration = -1
-			}		
+			}
 		}
 	}
 
 	iroq_our_lake_coast = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_pow_just_around_the_riverbend
 		position = 4
-		required_missions = {
-			iroq_lake_empire
-		}
-		provinces_to_highlight = {
-			province_group = great_lakes_coastline_group
-		}
+		required_missions = { iroq_lake_empire } 
+		provinces_to_highlight = { province_group = great_lakes_coastline_group } 
+
 		trigger = {
 			great_lakes_coastline_group = {
 				type = all
@@ -72,7 +64,7 @@ IRO_1_slot = {
 		effect = {
 			great_lakes_coastline_group = {
 				add_province_modifier = {
-					name = iroq_ports_and_roads
+					name = "iroq_ports_and_roads"
 					duration = -1
 				}
 			}
@@ -80,7 +72,7 @@ IRO_1_slot = {
 	}
 
 	iroq_into_the_woods = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_ne_palisades
 		position = 4
 		required_missions = {
 			iroq_our_lake_coast
@@ -93,6 +85,7 @@ IRO_1_slot = {
 				has_terrain = woods
 			}
 		}
+
 		trigger = {
 			num_of_owned_provinces_with = {
 				value = 15
@@ -109,18 +102,16 @@ IRO_1_slot = {
 
 		effect = {
 			add_country_modifier = {
-				name = iroq_woods_cost
+				name = "iroq_woods_cost"
 				duration = -1
 			}
 		}
 	}
 
 	iroq_sunset_rising = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_colonize_california
 		position = 7
-		required_missions = {
-			iroq_the_land_inside
-		}
+		required_missions = { iroq_the_land_inside } 
 		provinces_to_highlight = {
 			OR = {
 				area = northern_california_area
@@ -128,10 +119,9 @@ IRO_1_slot = {
 				area = oregon_area
 				area = snake_river_area
 			}
-			NOT = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT } 
 		}
+
 		trigger = {
 			northern_california_area = {
 				type = all
@@ -151,14 +141,9 @@ IRO_1_slot = {
 			}
 		}
 
-		effect = {
-			country_event = {
-				id = iroq.8
-			}
-		}
+		effect = { country_event = { id = iroq.8 }  } 
 	}
-} 
-
+}
 IRO_2_slot = {
 	slot = 2
 	generic = no
@@ -167,13 +152,16 @@ IRO_2_slot = {
 	potential = { tag = IRO } 
 
 	iroq_unite_the_meek = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_iroquois_warriors
 		position = 1
+		provinces_to_highlight = {  } 
+
 		trigger = {
 			if = {
-				limit = { ai = yes}
+				limit = { ai = yes } 
 				is_year = 1445
-			}else = {
+			}
+			else = {
 				OR = {
 					army_size_percentage = 1
 					diplomat = 1
@@ -182,9 +170,7 @@ IRO_2_slot = {
 		}
 
 		effect = {
-			country_event = {
-				id = iroq.2
-			}
+			country_event = { id = iroq.2 } 
 			every_province = {
 				limit = {
 					is_city = yes
@@ -197,18 +183,16 @@ IRO_2_slot = {
 			}
 		}
 	}
+
 	iroq_lake_empire = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_ne_birch_bark_canoes
 		position = 3
-		required_missions = {
-			iroq_land_grabs
-		}
+		required_missions = { iroq_land_grabs } 
 		provinces_to_highlight = {
 			province_group = great_lakes_coastline_group
-			NOT = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT } 
 		}
+
 		trigger = {
 			great_lakes_coastline_group = {
 				type = all
@@ -217,79 +201,54 @@ IRO_2_slot = {
 		}
 
 		effect = {
-			great_lakes_region = {
-				add_permanent_claim = ROOT
-			}	
-			northeast_america_region = {
-				add_permanent_claim = ROOT
-			}
-			canada_region = {
-				add_permanent_claim = ROOT
-			}
-			country_event = {
-				id = iroq.3
-			}
+			great_lakes_region = { add_permanent_claim = ROOT } 
+			northeast_america_region = { add_permanent_claim = ROOT } 
+			canada_region = { add_permanent_claim = ROOT } 
+			country_event = { id = iroq.3 } 
 			hidden_effect = {
-				1659 = {
-					change_province_name = "Ontarí'io"
-				} 
-				1660 = {
-					change_province_name = "Erie"
-				} 
-				1661 = {
-					change_province_name = "Karegnondi"
-				}
-				1662 = {
-					change_province_name = "Mishi-gami"
-				}
-				1663 = {
-					change_province_name = "Gichi-gami"
-				}
+				1659 = { change_province_name = "Ontarí'io" } 
+				1660 = { change_province_name = "Erie" } 
+				1661 = { change_province_name = "Karegnondi" } 
+				1662 = { change_province_name = "Mishi-gami" } 
+				1663 = { change_province_name = "Gichi-gami" } 
 			}
 		}
 	}
 
 	iroq_atlantic_coast = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_native_reductions
 		position = 4
-		required_missions = {
-			iroq_lake_empire
-		}
+		required_missions = { iroq_lake_empire } 
 		provinces_to_highlight = {
 			region = northeast_america_region
 			has_port = yes
-			NOT = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT } 
 		}
+
 		trigger = {
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 6
 				region = northeast_america_region
 				has_port = yes
 			}
-			965 = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
+			965 = { country_or_non_sovereign_subject_holds = ROOT } 
 			OR = {
 				accepted_culture = powhatan
 				accepted_culture = delaware
 				accepted_culture = pequot
 				accepted_culture = massachusset
-				965 = {
-					development = 15
-				}
+				965 = { development = 15 } 
 			}
 		}
 
 		effect = {
 			add_country_modifier = {
-				name = iroq_shipbuilding
+				name = "iroq_shipbuilding"
 				duration = 10950
 			}
 			965 = {
 				add_province_modifier = {
-					name = iroq_port_of_rausulia
+					name = "iroq_port_of_rausulia"
 					duration = -1
 				}
 				center_of_trade = 1
@@ -298,8 +257,10 @@ IRO_2_slot = {
 	}
 
 	iroq_the_land_inside = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_iroquois_haudenosaunee
 		position = 6
+		provinces_to_highlight = {  } 
+
 		trigger = {
 			is_great_power = yes
 			960 = {
@@ -312,23 +273,17 @@ IRO_2_slot = {
 
 		effect = {
 			add_country_modifier = {
-				name = iroq_more_colonists
+				name = "iroq_more_colonists"
 				duration = 10950
 			}
-			north_america_superregion = {
-				add_permanent_claim = ROOT
-			}
-			california_region = {
-				add_permanent_claim = ROOT
-			}
-			rio_grande_region = {
-				add_permanent_claim = ROOT
-			}
+			north_america_superregion = { add_permanent_claim = ROOT } 
+			california_region = { add_permanent_claim = ROOT } 
+			rio_grande_region = { add_permanent_claim = ROOT } 
 		}
 	}
 
 	iroq_great_federation = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_ruler_of_north_america
 		position = 8
 		required_missions = {
 			iroq_sunset_rising
@@ -336,11 +291,10 @@ IRO_2_slot = {
 		}
 		provinces_to_highlight = {
 			is_neighbor_of = ROOT
-			NOT = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT } 
 			is_sea = no
 		}
+
 		trigger = {
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 100
@@ -350,7 +304,7 @@ IRO_2_slot = {
 
 		effect = {
 			add_country_modifier = {
-				name = iroq_infinite_federation
+				name = "iroq_infinite_federation"
 				duration = -1
 			}
 			capital_scope = {
@@ -360,8 +314,7 @@ IRO_2_slot = {
 			}
 		}
 	}
-} 
-
+}
 IRO_3_slot = {
 	slot = 3
 	generic = no
@@ -370,17 +323,16 @@ IRO_3_slot = {
 	potential = { tag = IRO } 
 
 	iroq_expand_federation = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_iroquois_the_five_nations
 		position = 2
-		required_missions = {
-			iroq_unite_the_meek
-		}
+		required_missions = { iroq_unite_the_meek } 
 		provinces_to_highlight = {
 			OR = {
 				culture = susquehannock
 				culture = tionontate
 			}
 		}
+
 		trigger = {
 			num_of_owned_provinces_with = {
 				value = 2
@@ -394,19 +346,19 @@ IRO_3_slot = {
 
 		effect = {
 			add_accepted_culture = susquehannock
-			add_accepted_culture = tionontate		
+			add_accepted_culture = tionontate
 		}
 	}
+
 	iroq_empire_making = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_iroquois_the_great_peacemaker
 		position = 3
 		required_missions = {
 			iroq_expand_federation
 			iroq_expand_longhouse
 		}
-		provinces_to_highlight = {
-			province_id = 960
-		}
+		provinces_to_highlight = { province_id = 960 } 
+
 		trigger = {
 			has_institution = renaissance
 			960 = {
@@ -416,38 +368,31 @@ IRO_3_slot = {
 			}
 		}
 
-		effect = {
-			set_government_rank = 3	
-		}
+		effect = { set_government_rank = 3 } 
 	}
+
 	iroq_vinland_coast = {
-		icon = mission_pol_raise_noble_host
+		icon = viking_ruler
 		position = 4
 		provinces_to_highlight = {
 			culture = vinlandic
-			NOT = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-		}
-		trigger = {
-			owns_all_provinces = {
-				culture = vinlandic
-			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT } 
 		}
 
-		effect = {
-			country_event = {
-				id = iroq.4
-			}
-		}
+		trigger = { owns_all_provinces = { culture = vinlandic }  } 
+
+		effect = { country_event = { id = iroq.4 }  } 
 	}
+
 	iroq_old_world_blues = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_pow_powhatan_fleet
 		position = 4
 		required_missions = {
 			iroq_atlantic_coast
 			iroq_vinland_coast
 		}
+		provinces_to_highlight = {  } 
+
 		trigger = {
 			navy_size = 15
 			has_flagship = yes
@@ -455,30 +400,23 @@ IRO_3_slot = {
 
 		effect = {
 			add_country_modifier = {
-				name = iroq_marine_stuff
+				name = "iroq_marine_stuff"
 				duration = -1
 			}
-			greenland_area = {
-				add_permanent_claim = ROOT
-			}
-			country_event = {
-				id = iroq.7
-			}
+			greenland_area = { add_permanent_claim = ROOT } 
+			country_event = { id = iroq.7 } 
 		}
 	}
 
 	iroq_obsidian_crusade = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_aztecs_flower_wars
 		position = 7
-		required_missions = {
-			iroq_the_land_inside
-		}
+		required_missions = { iroq_the_land_inside } 
 		provinces_to_highlight = {
 			region = rio_grande_region
-			NOT = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT } 
 		}
+
 		trigger = {
 			rio_grande_region = {
 				type = all
@@ -488,16 +426,13 @@ IRO_3_slot = {
 
 		effect = {
 			add_country_modifier = {
-				name = iroq_obsidian_crusade_modifier
+				name = "iroq_obsidian_crusade_modifier"
 				duration = -1
 			}
-			central_america_superregion = {
-				add_permanent_claim = ROOT
-			}
+			central_america_superregion = { add_permanent_claim = ROOT } 
 		}
 	}
-} 
-
+}
 IRO_4_slot = {
 	slot = 4
 	generic = no
@@ -506,11 +441,10 @@ IRO_4_slot = {
 	potential = { tag = IRO } 
 
 	iroq_expand_temple_house = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_che_the_council_house
 		position = 1
-		provinces_to_highlight = {
-			province_id = 960
-		}
+		provinces_to_highlight = { province_id = 960 } 
+
 		trigger = {
 			960 = {
 				owned_by = ROOT
@@ -528,15 +462,13 @@ IRO_4_slot = {
 			}
 		}
 	}
+
 	iroq_expand_longhouse = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_native_dev_capital
 		position = 2
-		required_missions = {
-			iroq_expand_temple_house
-		}
-		provinces_to_highlight = {
-			province_id = 960
-		}
+		required_missions = { iroq_expand_temple_house } 
+		provinces_to_highlight = { province_id = 960 } 
+
 		trigger = {
 			has_institution = feudalism
 			960 = {
@@ -551,21 +483,19 @@ IRO_4_slot = {
 			960 = {
 				change_trade_goods = grain
 				add_permanent_province_modifier = {
-					name = iroq_three_sisters
+					name = "iroq_three_sisters"
 					duration = -1
 				}
 			}
 		}
 	}
+
 	iroq_big_farm_a = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_iroquois_the_three_sisters
 		position = 3
-		required_missions = {
-			iroq_expand_longhouse
-		}
-		provinces_to_highlight = {
-			culture = iroquois
-		}
+		required_missions = { iroq_expand_longhouse } 
+		provinces_to_highlight = { culture = iroquois } 
+
 		trigger = {
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 7
@@ -582,13 +512,24 @@ IRO_4_slot = {
 	}
 
 	iroq_estate_time = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_nah_holy_people
 		position = 6
+		provinces_to_highlight = {  } 
+
 		trigger = {
 			OR = {
-				estate_loyalty = { estate = estate_church loyalty = 65 }
-				estate_loyalty = { estate = estate_burghers loyalty = 65 }
-				estate_loyalty = { estate = estate_nobles loyalty = 65 }
+				estate_loyalty = {
+					estate = estate_church
+					loyalty = 65
+				}
+				estate_loyalty = {
+					estate = estate_burghers
+					loyalty = 65
+				}
+				estate_loyalty = {
+					estate = estate_nobles
+					loyalty = 65
+				}
 			}
 		}
 
@@ -602,19 +543,43 @@ IRO_4_slot = {
 				add_mil_power = 65
 			}
 			hidden_effect = {
-				if = { limit = { estate_loyalty = { estate = estate_church loyalty = 65 } } add_adm_power = 65 }
-				if = { limit = { estate_loyalty = { estate = estate_burghers loyalty = 65 } } add_dip_power = 65 }
-				if = { limit = { estate_loyalty = { estate = estate_nobles loyalty = 65 } } add_mil_power = 65 }
+				if = {
+					limit = {
+						estate_loyalty = {
+							estate = estate_church
+							loyalty = 65
+						}
+					}
+					add_adm_power = 65
+				}
+				if = {
+					limit = {
+						estate_loyalty = {
+							estate = estate_burghers
+							loyalty = 65
+						}
+					}
+					add_dip_power = 65
+				}
+				if = {
+					limit = {
+						estate_loyalty = {
+							estate = estate_nobles
+							loyalty = 65
+						}
+					}
+					add_mil_power = 65
+				}
 			}
 		}
 	}
 
 	iroq_ideas_and_progress = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_book_of_royal_degrees
 		position = 7
-		required_missions = {
-			iroq_estate_time
-		}
+		required_missions = { iroq_estate_time } 
+		provinces_to_highlight = {  } 
+
 		trigger = {
 			OR = {
 				num_of_completed_idea_groups_adm = { amount = 1 } 
@@ -625,13 +590,14 @@ IRO_4_slot = {
 
 		effect = {
 			add_country_modifier = {
-				name = iroq_our_own_innovations
+				name = "iroq_our_own_innovations"
 				duration = -1
 			}
 		}
 	}
+
 	iroq_the_last_plight = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_bread
 		position = 8
 		required_missions = {
 			iroq_obsidian_crusade
@@ -639,11 +605,10 @@ IRO_4_slot = {
 			iroq_war_temper
 		}
 		provinces_to_highlight = {
-			NOT = {
-				grown_by_development = 3
-			}
+			NOT = { grown_by_development = 3 } 
 			country_or_non_sovereign_subject_holds = ROOT
 		}
+
 		trigger = {
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 100
@@ -653,13 +618,12 @@ IRO_4_slot = {
 
 		effect = {
 			add_country_modifier = {
-				name = iroq_flash
+				name = "iroq_flash"
 				duration = -1
 			}
 		}
 	}
-} 
-
+}
 IRO_5_slot = {
 	slot = 5
 	generic = no
@@ -668,11 +632,10 @@ IRO_5_slot = {
 	potential = { tag = IRO } 
 
 	iroq_iron_in_bogs = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_iron_and_copper
 		position = 1
-		provinces_to_highlight = {
-			province_id = 2559
-		}
+		provinces_to_highlight = { province_id = 2559 } 
+
 		trigger = {
 			2559 = {
 				owned_by = ROOT
@@ -685,18 +648,17 @@ IRO_5_slot = {
 				trader = 1
 				fortification_expert = 1
 			}
-			
 		}
 
 		effect = {
 			add_country_modifier = {
-				name = iroq_our_iron
+				name = "iroq_our_iron"
 				duration = 10950
 			}
 			2559 = {
 				change_trade_goods = iron
 				add_province_modifier = {
-					name = native_rausulian_bog_iron
+					name = "native_rausulian_bog_iron"
 					duration = -1
 				}
 			}
@@ -704,17 +666,16 @@ IRO_5_slot = {
 	}
 
 	iroq_expand_the_mines = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_riches_of_golconda
 		position = 2
-		required_missions = {
-			iroq_iron_in_bogs
-		}
+		required_missions = { iroq_iron_in_bogs } 
 		provinces_to_highlight = {
 			OR = {
 				province_id = 2559
 				province_id = 964
 			}
 		}
+
 		trigger = {
 			years_of_income = 1
 			OR = {
@@ -737,18 +698,16 @@ IRO_5_slot = {
 				change_trade_goods = gems
 				remove_province_modifier = native_rausulian_bog_iron
 			}
-			964 = {
-				change_trade_goods = iron
-			}
+			964 = { change_trade_goods = iron } 
 		}
 	}
 
 	iroq_fire_and_ash = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_che_botanical_exports
 		position = 3
-		required_missions = {
-			iroq_expand_longhouse
-		}
+		required_missions = { iroq_expand_longhouse } 
+		provinces_to_highlight = {  } 
+
 		trigger = {
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 12
@@ -763,12 +722,14 @@ IRO_5_slot = {
 	}
 
 	iroq_sorority = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_iroquois_food_surplus
 		position = 4
 		required_missions = {
 			iroq_big_farm_a
 			iroq_fire_and_ash
 		}
+		provinces_to_highlight = {  } 
+
 		trigger = {
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 10
@@ -779,19 +740,19 @@ IRO_5_slot = {
 		effect = {
 			add_years_of_owned_provinces_production_income = {
 				years = 8
-				trigger = {
-					has_province_modifier = three_sisters_united_modifier
-				}
+				trigger = { has_province_modifier = three_sisters_united_modifier } 
 				custom_tooltip = MONOPOLY_THREE_SISTERS
 			}
 		}
 	}
 
 	iroq_manpower_and_war = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_non-western_cavalry_raid
 		position = 5
+		provinces_to_highlight = {  } 
+
 		trigger = {
-			OR = { 
+			OR = {
 				num_of_cavalry = 2
 				army_tradition = 15
 			}
@@ -808,17 +769,14 @@ IRO_5_slot = {
 	}
 
 	iroq_war_shaper = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_nah_the_enemy_way
 		position = 6
-		required_missions = {
-			iroq_manpower_and_war
-		}
+		required_missions = { iroq_manpower_and_war } 
 		provinces_to_highlight = {
 			owned_by = ROOT
-			NOT = {
-				has_manpower_building_trigger = yes
-			}
+			NOT = { has_manpower_building_trigger = yes } 
 		}
+
 		trigger = {
 			num_of_owned_provinces_with = {
 				value = 10
@@ -828,31 +786,33 @@ IRO_5_slot = {
 
 		effect = {
 			add_country_modifier = {
-				name = iroq_manpower_for_war
+				name = "iroq_manpower_for_war"
 				duration = 10950
 			}
 		}
 	}
 
 	iroq_war_temper = {
-		icon = mission_pol_raise_noble_host
+		icon = mission_native_build_army_mission
 		position = 7
 		required_missions = {
 			iroq_war_shaper
 			iroq_estate_time
 		}
+		provinces_to_highlight = {  } 
+
 		trigger = {
-			is_ahead_of_time_in_technology = { tech = mil }
+			is_ahead_of_time_in_technology = { tech = mil } 
 			num_of_completed_idea_groups_mil = { amount = 1 } 
 		}
 
 		effect = {
 			add_country_modifier = {
-				name = iroq_war_lessons
+				name = "iroq_war_lessons"
 				duration = 10950
 			}
 			custom_tooltip = GITA_TT_1
 			set_country_flag = army_tradition_from_tech_flag
 		}
 	}
-} 
+}
