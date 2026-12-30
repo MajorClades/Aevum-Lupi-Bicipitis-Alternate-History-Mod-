@@ -176,6 +176,11 @@ country_event = { #naming scheme
 	}
 	option = {
 		name = iroq.3d
+		trigger = {
+			NOT = {
+				has_country_flag = no_more_dawnmen_flag
+			}
+		}
 		override_country_name = GREAT_LAKES_NAME_4
 	}
 	option = {
@@ -251,7 +256,14 @@ country_event = { #breakdown of unity
 	option = {
 		name = iroq.5b
 		add_republican_tradition = -10
-		add_truce_with = FJ0
+		if = {
+			limit = {
+				FJ0 = {
+					ai = yes
+				}
+			}
+			add_truce_with = FJ0
+		}
 		custom_tooltip = IROQ_TT_5_1
 	}
 }
